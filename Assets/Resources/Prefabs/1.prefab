@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 7362417759240508420}
   - component: {fileID: 4411744894137592187}
   - component: {fileID: 5846866717039135414}
-  - component: {fileID: 1618927320300157755}
+  - component: {fileID: 632601456587451332}
+  - component: {fileID: 2959131759527198755}
   m_Layer: 0
   m_Name: 1
   m_TagString: Untagged
@@ -92,7 +93,7 @@ MonoBehaviour:
   sensitivity: 1
   damping: -1
   remainingScale: {x: 0, y: 0, z: 0}
---- !u!114 &1618927320300157755
+--- !u!114 &632601456587451332
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,18 +102,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 49723219855760159}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc7c91b26689a054d88448aba6dfe424, type: 3}
+  m_Script: {fileID: 11500000, guid: 45e777d5a7f750a4aae955f64a84a047, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Use:
-    Filter: 0
-    IgnoreStartedOverGui: 1
-    RequiredFingerCount: 0
-    RequiredMouseButtons: 0
-    RequiredSelectable: {fileID: 4411744894137592187}
-  axis: {x: 0, y: -1, z: 0}
-  space: 1
-  sensitivity: 1
+  RotationSpeed: 10
+--- !u!114 &2959131759527198755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49723219855760159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e163f36865b941842aebfdfc3d3da9d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleLimits: {x: 0.5, y: 2}
 --- !u!1 &191837813918771822
 GameObject:
   m_ObjectHideFlags: 0

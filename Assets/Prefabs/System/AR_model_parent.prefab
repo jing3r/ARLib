@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8579639950967513784}
   - component: {fileID: 9068116774968558690}
+  - component: {fileID: 9008854598281700805}
   m_Layer: 0
   m_Name: AR_model_parent
   m_TagString: Untagged
@@ -45,9 +46,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   parent: {fileID: 8579639950967513784}
-  arObject:
-  - {fileID: 625557289484233930, guid: f114556012d0c624091f743076b24ac7, type: 3}
-  - {fileID: 49723219855760159, guid: f0f818e74e3bae04a905dc36cc61c7bc, type: 3}
-  - {fileID: 8175836758749575435, guid: fb1749bdd4bd7394eb5482f123e3ca95, type: 3}
-  - {fileID: 936517929469689337, guid: c0c7ff2acbe6ae141a64ebe9a95d6dba, type: 3}
-  - {fileID: 215622706508883019, guid: 62d1887c777a522429e421cb14b062d0, type: 3}
+  fallbackTimeout: 4
+  targetScreenWidthFill: 0.8
+  verticalOffset: -0.1
+--- !u!114 &9008854598281700805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8579639950967513786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcdba5d82bf867744ba760cf8ab9f94b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arObjectFactory: {fileID: 9068116774968558690}

@@ -1,8 +1,6 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace ARLibrary
 {
@@ -10,46 +8,51 @@ namespace ARLibrary
     {
         [Header("Code Input Fields")]
         [SerializeField] private List<TMP_InputField> codeInputFields;
-
         [Header("Error Texts")]
-        [SerializeField] private TextMeshProUGUI codeErrorText; // Для "Неверный код"
-
+        [SerializeField] private TextMeshProUGUI codeErrorText;
         [Header("Dependencies")]
         [SerializeField] private UIButtonMainMenu uiButtonMainMenu;
 
-        void Start()
+        // Статическое поле для получения email с экрана регистрации/восстановления пароля.
+        public static string EmailForConfirmation;
+
+        private void OnEnable()
         {
             HideError();
-            if (codeInputFields != null && codeInputFields.Count == 4)
+            ClearInputFields();
+            if (codeInputFields != null && codeInputFields.Count > 0)
             {
-                for (int i = 0; i < codeInputFields.Count; i++)
-                {
-                    int fieldIndex = i;
-                    codeInputFields[fieldIndex].onValueChanged.AddListener((value) => OnCodeInputFieldChanged(fieldIndex, value));
-                }
+                codeInputFields[0].Select();
             }
         }
 
+        private void Start()
+        {
+            if (codeInputFields != null)
+            {
+                for (int i = 0; i < codeInputFields.Count; i++)
+                {
+                    int index = i;
+                    codeInputFields[index].onValueChanged.AddListener((value) => OnCodeInputFieldChanged(index, value));
+                }
+            }
+        }
+        
         void OnDestroy()
         {
             if (codeInputFields != null)
             {
-                 foreach (var inputField in codeInputFields)
+                 foreach (var field in codeInputFields)
                  {
-                     if (inputField != null)
-                     {
-                         inputField.onValueChanged.RemoveAllListeners();
-                     }
+                     if (field != null) field.onValueChanged.RemoveAllListeners();
                  }
             }
         }
 
-        // Обработка изменения текста в полях ввода кода
         private void OnCodeInputFieldChanged(int index, string value)
         {
             HideError();
 
-            // Автопереключение между полями
             if (value.Length == 1 && index < codeInputFields.Count - 1)
             {
                 codeInputFields[index + 1].Select();
@@ -61,104 +64,84 @@ namespace ARLibrary
              CheckAllFieldsFilled();
         }
 
-        // Проверяет, заполнены ли все поля кода и вызывает валидацию
         private void CheckAllFieldsFilled()
         {
-             if (codeInputFields == null || codeInputFields.Count != 4) return;
-
+             if (codeInputFields == null) return;
+             
              string enteredCode = "";
-             bool allFilledWithDigits = true;
-
-             foreach (var inputField in codeInputFields)
+             foreach (var field in codeInputFields)
              {
-                 // Проверка, что поле содержит ровно одну цифру
-                 if (string.IsNullOrEmpty(inputField.text) || inputField.text.Length != 1 || !char.IsDigit(inputField.text[0]))
-                 {
-                     allFilledWithDigits = false;
-                     break;
-                 }
-                 enteredCode += inputField.text;
+                 if (string.IsNullOrEmpty(field.text) || !char.IsDigit(field.text[0])) return;
+                 enteredCode += field.text;
              }
-
-             if (allFilledWithDigits)
+             
+             // Если код собран, вызываем валидацию
+             if(enteredCode.Length == codeInputFields.Count)
              {
-                 AttemptCodeValidation(enteredCode);
+                AttemptCodeValidation(enteredCode);
              }
         }
 
-        private void HideError()
+        private async void AttemptCodeValidation(string code)
         {
-            if (codeErrorText != null)
+            if (string.IsNullOrEmpty(EmailForConfirmation))
             {
-                codeErrorText.gameObject.SetActive(false);
+                Debug.LogError("Email для подтверждения не был установлен!");
+                ShowError();
+                return;
             }
-        }
 
-        private void ShowError()
-        {
-            if (codeErrorText != null)
+            // TODO: Показать индикатор загрузки
+            bool success = await ARLibrary.ApiService.ApiService.Instance.ConfirmEmailAsync(EmailForConfirmation, code);
+            // TODO: Скрыть индикатор загрузки
+
+            if (success)
             {
-                codeErrorText.gameObject.SetActive(true);
-            }
-        }
-
-        private void ClearInputFields()
-        {
-             if (codeInputFields != null)
-             {
-                 foreach (var inputField in codeInputFields)
-                 {
-                     if (inputField != null)
-                     {
-                         inputField.text = "";
-                     }
-                 }
-             }
-        }
-
-        // Пытается выполнить валидацию введенного кода
-        // --- TODO: Backend Integration ---
-        // Плейсхолдер: Любые 4 цифры считаются верными
-        private void AttemptCodeValidation(string code)
-        {
-            bool isCodeValid = true;
-
-            // Симуляция ошибки для теста UI:
-            // if (code == "1234") { isCodeValid = false; } else { isCodeValid = true; }
-
-            if (isCodeValid)
-            {
-                // --- TODO: Backend Integration ---
-
                 ICustomizableSound.SetOnButtonClick();
-
                 if (uiButtonMainMenu != null)
                 {
-                    // Переход на главную панель после успешного ввода кода
-                    uiButtonMainMenu.TransitionMainPanel();
+                    // После успешного подтверждения отправляем пользователя на экран ВХОДА
+                    uiButtonMainMenu.TransitionAppLoginPanel();
                 }
-                ClearInputFields();
             }
             else
             {
                 ShowError();
                 ClearInputFields();
-                // Возвращает фокус на первое поле
-                 if (codeInputFields != null && codeInputFields.Count > 0)
-                 {
-                     codeInputFields[0].Select();
-                 }
+                if (codeInputFields != null && codeInputFields.Count > 0)
+                {
+                    codeInputFields[0].Select();
+                }
             }
         }
 
         public void SendCodeAgain()
         {
             ICustomizableSound.SetOnButtonClick();
-
-            // --- TODO: Backend Integration ---
-
+            // TODO: Реализовать логику повторной отправки кода (вызов ApiService)
             HideError();
             ClearInputFields();
+        }
+
+        private void HideError()
+        {
+            if (codeErrorText != null) codeErrorText.gameObject.SetActive(false);
+        }
+
+        private void ShowError()
+        {
+            if (codeErrorText != null) codeErrorText.gameObject.SetActive(true);
+        }
+
+        private void ClearInputFields()
+        {
+             if (codeInputFields != null)
+             {
+                 foreach (var field in codeInputFields)
+                 {
+                     if (field != null) field.text = "";
+                 }
+             }
         }
     }
 }
