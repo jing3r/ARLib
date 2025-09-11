@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿// Устаревший класс, заменён классами View
+
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ARLibrary
@@ -20,8 +22,8 @@ namespace ARLibrary
 
         private void Awake()
         {
-            CreateEmptyCell();
-            CreateEmptyChapterCell();
+            // CreateEmptyCell();
+            // CreateEmptyChapterCell();
         }
 
         private void CreateEmptyCell()

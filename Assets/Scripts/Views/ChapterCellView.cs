@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Устаревший класс, заменён ChaptersView.cs
+
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -53,14 +55,14 @@ namespace ARLibrary
 
         private void SetButton(Button[] buttons)
         {
-            foreach (Button item in buttons)
-            {
-                int index = Array.IndexOf(buttons, item);
+            // foreach (Button item in buttons)
+            // {
+            //     int index = Array.IndexOf(buttons, item);
 
-                item.onClick.AddListener(() => uiButtonMainMenu.TransitionChapterPanel());
-                item.onClick.AddListener(() => IndexStorage.instance.currentChapter = assignmentToChapter[index].chapter);
-                item.onClick.AddListener(() => chapterContentView.UpdateDate());
-            }
+            //     item.onClick.AddListener(() => uiButtonMainMenu.TransitionChapterPanel());
+            //     item.onClick.AddListener(() => IndexStorage.instance.currentChapter = assignmentToChapter[index].chapter);
+            //     // item.onClick.AddListener(() => chapterContentView.UpdateDate());
+            // }
         }
 
         private void SetAssignment(AssignmentToChapter[] assignmentToChapters)

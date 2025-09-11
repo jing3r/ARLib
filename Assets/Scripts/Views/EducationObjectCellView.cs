@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Устаревший класс, заменён RecommendedView.cs
+
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
